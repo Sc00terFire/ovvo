@@ -601,7 +601,7 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 /* Sheet header (grabber + stats/search) stays pinned while the list scrolls */
 .scr.g:has(#sb) .sheet>.grab{position:sticky;top:56px;z-index:2;width:auto;height:23px;margin:0 -16px;background:var(--bg);border-radius:34px 34px 0 0}
 .scr.g:has(#sb) .sheet>.grab:before{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--fill)}
-.scr.g:has(#sb) .sheet>#sb>.shd:first-child{position:sticky;top:79px;z-index:2;background:var(--bg);margin:0 -16px;padding:0 16px 6px}
+.scr.g:has(#sb) .sheet>#sb>:first-child{position:sticky;top:79px;z-index:2;background:var(--bg);margin:0 -16px;padding:0 16px 6px}
 .tf input[maxlength="19"]{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
@@ -632,7 +632,7 @@ const RATES={USD:.2723,EUR:.251,PLN:1.08};
 function seed(){
   const now=Date.now(),at=(d,h,m)=>{const x=new Date(now-d*DAY);x.setHours(h,m,0,0);return x.getTime()};
   const due=n=>{const x=new Date(now+n*DAY);return`${p2(x.getDate())}.${p2(x.getMonth()+1)}.${x.getFullYear()}`};
-  let i=0;const tx=(t,s,cat,a,d,m,card='c1')=>({id:'t'+(++i),t,s,cat,a,d,m,card});
+  let i=0;const tx=(t,s,cat,a,d,m,card='c1')=>({id:'t'+(++i),t,s,cat,a,d,m,card});const x4=b=>[0,14,28,42].flatMap(o=>b.map(t=>({...t,id:'t'+(++i),d:t.d-o*DAY})));
   return{
     user:{name:'Brandon-Lee Hendricks',phone:'+971 50 111 11 11',email:'Brandon-Lee.Hendricks@gmail.com'},
     pin:'',bio:true,notif:true,cur:0,way:'',coins:true,vis:true,theme:'teal',support:'Viber',lang:'English',
@@ -640,7 +640,7 @@ function seed(){
       {id:'c1',name:'Card of my Little Brother from Dubai',no:'3422543558655524',exp:'09/24',bal:87485,skin:'glass',gpay:true,cvv:'402',limNet:10445,limCash:75000,credit:25000,dbl:true,nfc:true,hidden:false,blocked:false},
       {id:'c2',name:'OVVO CARD',no:'5375435958938422',exp:'05/24',bal:77998,skin:'black',gpay:true,cvv:'117',limNet:10445,limCash:75000,credit:25000,dbl:true,nfc:true,hidden:false,blocked:false},
       {id:'c3',name:'Gold Card',no:'3214875609124356',exp:'03/24',bal:34399,skin:'gold',gpay:false,cvv:'845',limNet:5000,limCash:20000,credit:0,dbl:false,nfc:true,hidden:false,blocked:false}],
-    tx:[
+    tx:x4([
       tx('Vodafone +380501231212','Mobile service','mobile',-50,at(0,10,12),'vodafone'),
       tx('Uber','Taxi service','taxi',-350,at(0,9,40),'uber'),
       tx('Macdonald’s','Cafe and restaurant','cafe',-153,at(0,8,5),'mcd'),
@@ -652,7 +652,7 @@ function seed(){
       tx('Macdonald’s','Cafe and restaurant','cafe',-96,at(7,14,20),'mcd','c2'),
       tx('Top Up from My Ovvo Card 2','Top up','topup',1500,at(9,12,0),null,'c2'),
       tx('Uber','Taxi service','taxi',-64,at(11,8,10),'uber','c3'),
-      tx('Novus Store','Food','store',-212.4,at(12,19,5),'novus','c3')],
+      tx('Novus Store','Food','store',-212.4,at(12,19,5),'novus','c3')]),
     limit:10000,
     credits:[{id:'k1',name:'Cash',total:4500,paid:1125,pay:375,left:9,till:due(12)},{id:'k2',name:'Cash',total:50000,paid:5000,pay:5000,left:9,till:due(12)},{id:'k3',name:'Cash',total:3000,paid:600,pay:600,left:4,till:due(22)}],
     creditArc:[],
