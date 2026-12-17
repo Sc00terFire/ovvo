@@ -581,6 +581,9 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 .crd .ci{background:#EFEFF4;color:#000}
 @media (prefers-color-scheme:dark){.crd .ci{background:#2C2C2E;color:#fff}}
 .crd .ci.apm{background:none}
+/* nav bar: 16pt side margins (aligns with content), clear of the screen corners */
+.hd{padding:0 16px;margin-top:max(8px,env(safe-area-inset-top));box-sizing:content-box}
+@media(min-width:480px) and (min-height:700px){.hd{margin-top:14px}}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
