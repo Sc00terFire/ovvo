@@ -603,6 +603,9 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 .scr.g:has(#sb) .sheet>.grab:before{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--fill)}
 .scr.g:has(#sb) .sheet>#sb>:first-child{position:sticky;top:79px;z-index:2;background:var(--bg);margin:0 -16px;padding:0 16px 6px}
 .tf input[maxlength="19"]{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+/* Grabber strip pinned on every sheet screen (profile, cashback, etc.) */
+.scr.g:not(:has(#sb)) .sheet>.grab{position:sticky;top:0;z-index:2;width:auto;height:23px;margin:0 -16px;background:var(--bg);border-radius:34px 34px 0 0;flex:none}
+.scr.g:not(:has(#sb)) .sheet>.grab:before{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--fill)}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
