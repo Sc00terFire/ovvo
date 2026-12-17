@@ -611,10 +611,9 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 .wg.lift{position:relative;z-index:10;transition:box-shadow .2s,scale .2s;transform:translateY(var(--dy,0));scale:1.03;box-shadow:0 18px 40px rgba(0,0,0,.28)}
 .sc.wgdrag{overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){.wg{transition:none}.wg.lift{scale:1}}
-/* Pinned grabber: paint the hero colour outside the 34px corner down to the full radius, so no wedge is cut off at the strip's bottom */
-.scr.g:not(:has(#sb)) .sheet>.grab:after{content:"";position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;background:var(--hero-top,#0D7672);
-  -webkit-mask:radial-gradient(circle at 100% 100%,transparent 33.5px,#000 34px) 0 0/34px 34px no-repeat,radial-gradient(circle at 0 100%,transparent 33.5px,#000 34px) 100% 0/34px 34px no-repeat;
-  mask:radial-gradient(circle at 100% 100%,transparent 33.5px,#000 34px) 0 0/34px 34px no-repeat,radial-gradient(circle at 0 100%,transparent 33.5px,#000 34px) 100% 0/34px 34px no-repeat}
+/* Pinned grabber strip is as tall as the corner radius, so the curve always reaches the edge */
+.scr.g:not(:has(#sb)) .sheet>.grab{height:34px}
+.scr.g:not(:has(#sb)) .sheet>.grab+*{margin-top:0!important}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
