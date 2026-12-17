@@ -585,6 +585,19 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 .hd{padding:0 16px;margin-top:max(8px,env(safe-area-inset-top));box-sizing:content-box}
 @media(min-width:480px) and (min-height:700px){.hd{margin-top:14px}}
 .shot:before,.shot:after,.shot i:before,.shot i:after{display:none!important}
+/* Card-way picker: grouped inset list on grey */
+.scr:has(.wayg),.scr:has(.wayg)>.sc{background:var(--bg)}
+.wayg{background:var(--cell);border-radius:var(--r-cell);overflow:hidden;margin:18px 0 24px}
+.way{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:14px 14px 14px 18px;background:none;border:0;text-align:left;color:var(--t);font:inherit;cursor:pointer;position:relative}
+.way+.way:before{content:"";position:absolute;top:0;left:18px;right:0;border-top:.5px solid var(--line)}
+.way:active{background:var(--fill-press,rgba(120,120,128,.16))}
+.way .wt2{flex:1;min-width:0}
+.way b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.way small{display:block;font-size:15px;line-height:1.35;margin-top:4px;color:var(--t2)}
+.way .chev{flex:none;color:var(--t3,#C4C4C7)}
+.scr:has(.wayg)>.hd{background:var(--bg)}
+.way .chev{width:20px;height:20px;color:var(--t3)}
+.scr:has(.wayg){background:var(--bg)!important}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
@@ -1010,7 +1023,7 @@ OK.job=p=>p.pos&&String(p.comp||'').trim().length>=2&&num(p.wage)>0;
 LIVE.job=(p,t)=>{if(t.dataset.m==='comp'){const l=t.closest('.tf'),bad=p.comp&&p.comp.trim().length<2;l.classList.toggle('err',!!bad);let s=l.querySelector('small');if(bad&&!s)l.insertAdjacentHTML('beforeend','<small>Please type correct name of your work</small>');if(!bad&&s)s.remove()}};
 A.jobNext=()=>go('checking',{ok:false});
 S.checking=p=>`<div class="scr"><div class="sc"><div class="t20" style="margin-top:72px;line-height:1.6">After checking the documents<br>you will be able to get the card</div><div class="ctr"><img src="${IMG.robot_wait}" alt="" style="height:240px"></div><p class="t15" style="font-size:16px;margin-top:14px">${p.ok?'Documents verified':'Documents verification<br>in progress'}</p><div class="fill"></div></div>${p.ok?'<div class="foot"><button class="btn" data-a="go" data-v="cardway">Continue</button></div>':''}</div>`;
-S.cardway=()=>`<div class="scr">${lthdr({back:false})}<div class="sc pad"><div class="t20" style="margin-top:8px">Get plastic bank card</div><div class="ctr"><img src="${IMG.robot_gears}" alt="" style="height:230px"></div><div style="height:14px"></div>${WAYS.map(w=>`<button class="crd flatc" style="display:block;padding:18px 24px" data-a="way" data-v="${w[0]}"><b style="font-size:16px">${w[1]}</b><small style="font-size:14px;margin-top:10px;line-height:1.45">${w[2]}</small></button>`).join('')}</div></div>`;
+S.cardway=()=>`<div class="scr">${lthdr({back:false})}<div class="sc pad"><div class="t20" style="margin-top:8px">Get plastic bank card</div><div class="ctr"><img src="${IMG.robot_gears}" alt="" style="height:230px"></div><div class="wayg">${WAYS.map(w=>`<button class="way" data-a="way" data-v="${w[0]}"><span class="wt2"><b>${w[1]}</b><small>${w[2]}</small></span>${ic('angle-right',20,'chev')}</button>`).join('')}</div></div></div>`;
 A.way=v=>{st.way=v;const pinFlow=()=>go('pin',{title:'Create PIN Code',steps:[1,2],next:a=>{swap('pin',{title:'Confirm PIN Code',steps:[2,2],next:b=>{if(a!==b)return'PIN codes do not match';st.pin=b;store.set({pin:b,user:st.user});dialog({icon:'fingerprint',dark:1,title:'Use Touch ID for “OVVO”',text:'Do you want to log in to the application via Touch ID',btns:[{t:'No',f:()=>{st.bio=false;reset('congrats')}},{t:'Yes',f:()=>{st.bio=true;reset('congrats')}}]})}})}});
   if(v==='activate')go('edit',{title:'Activate card',label:'Enter PAN card number',help:'This number is indicated on the front side of the card and consists of 16 digits.',mode:'numeric',btn:'Continue',save:()=>{const d=String(P.val).replace(/\D/g,'');if(d.length!==16)return'The number must consist of 16 digits';pinFlow()}});else pinFlow()};
 S.congrats=()=>`<div class="scr"><div class="sc"><div class="t20" style="margin-top:72px;line-height:1.6">Congratulations<br>you got the card</div><div class="ctr"><img src="${IMG.robot_ok}" alt="" style="height:250px"></div><p class="t15" style="font-size:16px;margin-top:14px">${st.way==='pickup'?'You can pick up your card at the point of issue: Dubai, Sheikh Mohammed Bin Zayed Rd 6':st.way==='delivery'?'A bank employee will deliver your card. Meanwhile you can use the virtual one':'Just a couple of steps and you will be able to use our services'}</p><div class="fill"></div></div><div class="foot"><button class="btn" data-a="tab" data-v="home">Continue</button></div></div>`;
