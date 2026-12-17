@@ -298,8 +298,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#e8f2f1 0%,#d5dde0 60%,#cdd5d
 .scr{background:var(--bg)}
 .scr.push{animation:push .38s var(--ease)}.scr.pop{animation:pop .38s var(--ease)}
 @keyframes push{from{transform:translateX(30%);opacity:.4}}@keyframes pop{from{transform:translateX(-22%);opacity:.4}}
-.g{background:linear-gradient(165deg,#0D7672 0%,#0C6D6B 40%,#084F4F 100%)}
-@media (prefers-color-scheme:dark){.g{background:linear-gradient(165deg,#0C5F5C 0%,#094848 45%,#04211F 100%)}}
+.g{--hero-top:#0D7672;background:linear-gradient(180deg,#0D7672 0%,#0D7672 22%,#0A6160 60%,#084F4F 100%)}
+@media (prefers-color-scheme:dark){.g{--hero-top:#0C5F5C;background:linear-gradient(180deg,#0C5F5C 0%,#0C5F5C 22%,#094848 55%,#04211F 100%)}}
 .mut{color:var(--t2)}.lnk{color:var(--accent-text);font-weight:500}
 mark{background:rgba(255,204,0,.35)}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:2px;border-radius:10px}
@@ -411,7 +411,8 @@ mark{background:rgba(255,204,0,.35)}
 .nav button{border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--t);gap:2px;transition:background .3s var(--ease),color .2s}
 .nav button .ic{width:24px;height:24px}
 .nav button.on{color:var(--accent-text);background:var(--fill2)}
-.scr:has(>.nav)>.sc{padding-bottom:92px!important}
+.scr:has(>.nav)>.sc:not(:has(>.sheet)){padding-bottom:92px!important}
+.scr:has(>.nav)>.sc>.sheet{padding-bottom:110px}
 .scr:has(>.nav) .sheet{min-height:100%}
 
 /* ---------- hero (brand layer, content) ---------- */
@@ -528,8 +529,6 @@ mark{background:rgba(255,204,0,.35)}
 .cd.in{background:var(--tint);color:var(--accent-text)}.cd.st,.cd.en{background:var(--p);color:#fff}
 .cd.st{border-radius:20px 0 0 20px}.cd.en{border-radius:0 20px 20px 0}.cd.st.en{border-radius:20px;width:40px}
 #calfoot .foot{box-shadow:none;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-.compact .hw{background:transparent}
-.rc{display:none!important}
 .fab{border-radius:999px;background:var(--p);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 
 /* ---------- accessibility settings ---------- */
@@ -555,6 +554,20 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 .wg .row+.row:before{left:52px}
 .scr.calm>.nav{display:none}
 #calfoot .foot{background:var(--bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* --- iPhone fixes round 2 --- */
+.scr.g>.sc:has(>.sheet){background:linear-gradient(to bottom,transparent 0,transparent 70%,var(--bg) 70%)}
+.compact .hw{background:var(--hero-top)}
+.hd{height:56px}
+.compact .rc:before{height:34px;background:var(--hero-top);
+  -webkit-mask:radial-gradient(circle at 100% 100%,transparent 33.5px,#000 34px) 0 0/34px 34px no-repeat,radial-gradient(circle at 0 100%,transparent 33.5px,#000 34px) 100% 0/34px 34px no-repeat;
+  mask:radial-gradient(circle at 100% 100%,transparent 33.5px,#000 34px) 0 0/34px 34px no-repeat,radial-gradient(circle at 0 100%,transparent 33.5px,#000 34px) 100% 0/34px 34px no-repeat}
+/* search fields */
+.tf input[data-m="q"]{height:40px;border-radius:999px;background-color:var(--fill2);box-shadow:none;padding:0 14px 0 38px!important;font-size:17px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:17px;background-position:13px 50%}
+.tf input[data-m="q"]:focus{box-shadow:inset 0 0 0 2px var(--p)}
+/* line icons, 2px stroke */
+.ic.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.ln *{vector-effect:non-scaling-stroke}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
@@ -563,7 +576,7 @@ const app=document.getElementById('app'),ov=document.getElementById('ov');
 /* Apple-style glyphs: chevron back and xmark */
 ICONS['arrow-left']='<path d="M15.7 4.3a1.25 1.25 0 0 1 0 1.77L9.77 12l5.93 5.93a1.25 1.25 0 1 1-1.77 1.77l-6.8-6.82a1.25 1.25 0 0 1 0-1.76l6.8-6.82a1.25 1.25 0 0 1 1.77 0Z"/>';
 ICONS['times']='<path d="M6.2 4.8a1 1 0 0 0-1.4 1.4L10.6 12l-5.8 5.8a1 1 0 1 0 1.4 1.4l5.8-5.8 5.8 5.8a1 1 0 0 0 1.4-1.4L13.4 12l5.8-5.8a1 1 0 0 0-1.4-1.4L12 10.6 6.2 4.8Z"/>';
-const ic=(n,s=24,c='')=>`<svg class="ic ${c}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const ic=(n,s=24,c='')=>`<svg class="ic ${c}" data-i="${n}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const fmt=n=>{if(st&&st.coins===false)return(n<0?'-':'')+sp(Math.round(Math.abs(n)));const [a,b]=Math.abs(n).toFixed(2).split('.');return(n<0?'-':'')+sp(a)+'.'+b};
@@ -625,6 +638,31 @@ function seed(){
 }
 /* dark appearance: onboarding shows the light-on-dark logo */
 const DARK=matchMedia('(prefers-color-scheme: dark)');DARK.addEventListener&&DARK.addEventListener('change',()=>{if(stack.length)render('')});
+/* 2px line icons on the green hero (nav bar, hero, action buttons) */
+const LINE={
+'credit-card':'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
+'credit-card-search':'<path d="M21 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M3 10h18"/><circle cx="17" cy="17" r="3"/><path d="m21.5 21.5-2.4-2.4"/>',
+'chart-pie-alt':'<path d="M21 12c.55 0 1-.45.95-1A10 10 0 0 0 13 2.05c-.55-.05-1 .4-1 .95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>',
+'coins':'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+'crosshair':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+'wallet':'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+'gift':'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+'money-stack':'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+'money-bill':'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+'money-withdrawal':'<rect x="2" y="4" width="20" height="10" rx="2"/><path d="M12 9v11"/><path d="m8.5 16.5 3.5 3.5 3.5-3.5"/>',
+'question-circle':'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+'comment-question':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+'archive':'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+'lock-access':'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+'exchange':'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+'calling':'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+'info-circle':'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+'user-circle':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66"/>',
+'setting':'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+'bell':'<path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>',
+'arrow-left':'<path d="m15 18-6-6 6-6"/>',
+'times':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'};
+function lineIcons(){app.querySelectorAll('.scr.g>.hd svg.ic[data-i],.hero svg.ic[data-i],.chip svg.ic[data-i]').forEach(s=>{const n=s.dataset.i;if(LINE[n]){s.innerHTML=LINE[n];s.classList.add('ln')}})}
 let st=seed(),stack=[],P={},txn=100;
 const card=id=>st.cards.find(c=>c.id===id)||st.cards[0];
 const curCard=()=>st.cards[Math.min(st.cur,st.cards.length-1)];
@@ -648,7 +686,7 @@ function render(anim){
   const sc=app.querySelector('.sc');if(sc)sc.scrollTop=y;
   if(am){const f=app.querySelector(`[data-m="${am}"]`);if(f){f.focus();try{const l=f.value.length;f.setSelectionRange(l,l)}catch(e){}}}
   else if(anim==='push'){const f=app.querySelector('[data-af]');if(f)setTimeout(()=>f.focus(),230)}
-  okRefresh();pkInit();rndInit();if(AFTER[top.n])AFTER[top.n](P);
+  okRefresh();pkInit();rndInit();if(AFTER[top.n])AFTER[top.n](P);lineIcons();
 }
 function rndInit(){const sc=app.querySelector('.sc'),sh=sc&&sc.querySelector(':scope>.sheet');if(!sh)return;const u=()=>sc.classList.toggle('rnd',sc.scrollTop>0&&sh.offsetTop-sc.offsetTop-sc.scrollTop<=0);sc.addEventListener('scroll',u,{passive:true});u()}
 const AFTER={},OK={},LIVE={},A={},S={};
