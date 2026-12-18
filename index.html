@@ -614,6 +614,14 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 /* Pinned grabber strip is as tall as the corner radius, so the curve always reaches the edge */
 .scr.g:not(:has(#sb)) .sheet>.grab{height:34px}
 .scr.g:not(:has(#sb)) .sheet>.grab+*{margin-top:0!important}
+/* Hero action buttons: Liquid Glass like the header buttons, same 20px corners */
+.chip{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.28);transition:transform .2s var(--ease),background .2s}
+.chip:active{background:rgba(255,255,255,.2);transform:scale(.97)}
+@media (prefers-reduced-transparency:reduce){.chip{background:#2B807D;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* List icons: no tile, brand-teal glyph */
+.crd .ci{background:none!important;color:#107D7D}
+@media (prefers-color-scheme:dark){.crd .ci{color:#4FBDB8}}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
