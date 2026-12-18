@@ -622,6 +622,15 @@ button.lnk{min-height:32px;padding:6px 0;color:var(--accent-text)!important}
 /* List icons: no tile, brand-teal glyph */
 .crd .ci{background:none!important;color:#107D7D}
 @media (prefers-color-scheme:dark){.crd .ci{color:#4FBDB8}}
+/* Color scheme: everything derives from the selected --p (set on #phone by applyTheme) */
+#phone{--accent-text:color-mix(in srgb,var(--p) 92%,#000);--tint:color-mix(in srgb,var(--p) 12%,transparent);--bar:color-mix(in srgb,var(--p) 16%,transparent)}
+@media (prefers-color-scheme:dark){#phone{--accent-text:color-mix(in srgb,var(--p) 50%,#fff);--tint:color-mix(in srgb,var(--p) 24%,transparent);--bar:color-mix(in srgb,var(--p) 28%,transparent)}}
+.g{--hero-top:color-mix(in srgb,var(--p) 87%,#000);background:linear-gradient(180deg,var(--hero-top) 0%,var(--hero-top) 22%,color-mix(in srgb,var(--p) 72%,#000) 60%,color-mix(in srgb,var(--p) 59%,#000) 100%)}
+@media (prefers-color-scheme:dark){.g{--hero-top:color-mix(in srgb,var(--p) 70%,#000);background:linear-gradient(180deg,var(--hero-top) 0%,var(--hero-top) 22%,color-mix(in srgb,var(--p) 52%,#000) 55%,color-mix(in srgb,var(--p) 22%,#000) 100%)}}
+.scr.splash{background:linear-gradient(90deg,var(--p),var(--p2))}
+.crd .ci{color:var(--p)}
+@media (prefers-color-scheme:dark){.crd .ci{color:var(--accent-text)}}
+@media (prefers-reduced-transparency:reduce){.chip{background:color-mix(in srgb,var(--p) 80%,#fff)}}
 </style></head>
 <body><div id="phone"><div id="app"></div><div id="ov"></div></div>
 <script>'use strict';
@@ -654,7 +663,7 @@ function seed(){
   let i=0;const tx=(t,s,cat,a,d,m,card='c1')=>({id:'t'+(++i),t,s,cat,a,d,m,card});const x4=b=>[0,14,28,42].flatMap(o=>b.map(t=>({...t,id:'t'+(++i),d:t.d-o*DAY})));
   return{
     user:{name:'Brandon-Lee Hendricks',phone:'+971 50 111 11 11',email:'Brandon-Lee.Hendricks@gmail.com'},
-    pin:'',bio:true,notif:true,cur:0,way:'',coins:true,vis:true,theme:'teal',support:'Viber',lang:'English',
+    pin:'',bio:true,notif:true,cur:0,way:'',coins:true,vis:true,theme:(()=>{try{return localStorage.getItem('ovvo-theme')||'teal'}catch(e){return'teal'}})(),support:'Viber',lang:'English',
     cards:[
       {id:'c1',name:'Card of my Little Brother from Dubai',no:'3422543558655524',exp:'09/24',bal:87485,skin:'glass',gpay:true,cvv:'402',limNet:10445,limCash:75000,credit:25000,dbl:true,nfc:true,hidden:false,blocked:false},
       {id:'c2',name:'OVVO CARD',no:'5375435958938422',exp:'05/24',bal:77998,skin:'black',gpay:true,cvv:'117',limNet:10445,limCash:75000,credit:25000,dbl:true,nfc:true,hidden:false,blocked:false},
@@ -1165,7 +1174,7 @@ A.avatar=()=>sheet(`<div class="pad" style="display:flex;flex-direction:column;g
 A.lang=()=>sheet(`<div class="cap">Application language</div>${['English','Українська','العربية'].map(x=>`<button class="row" data-a="langSet" data-v="${x}"><span class="tx"><b>${x}</b></span>${st.lang===x?`<span style="color:var(--p)">${ic('check')}</span>`:''}</button>`).join('')}`);
 A.langSet=v=>{closeOv();if(v!=='English')return toast('Only English is available in the demo');st.lang=v;rr()};
 A.theme=()=>sheet(`<div class="cap">Color scheme</div>${Object.entries(THEMES).map(([k,t])=>`<button class="row" data-a="themeSet" data-v="${k}"><span class="tile" style="background:linear-gradient(90deg,${t[1]},${t[2]})"></span><span class="tx"><b>${t[0]}</b></span>${st.theme===k?`<span style="color:var(--p)">${ic('check')}</span>`:''}</button>`).join('')}`);
-A.themeSet=v=>{st.theme=v;applyTheme();rr()};
+A.themeSet=v=>{st.theme=v;try{localStorage.setItem('ovvo-theme',v)}catch(e){}applyTheme();rr()};
 A.supSel=()=>sheet(`<div class="cap">Support Services</div>${MSG.map(m=>`<button class="row" data-a="supSet" data-v="${m[0]}"><span class="tile" style="background:${m[2]}1f;color:${m[2]}">${ic(m[1])}</span><span class="tx"><b>${m[0]}</b></span>${st.support===m[0]?`<span style="color:var(--p)">${ic('check')}</span>`:''}</button>`).join('')}`);
 A.supSet=v=>{st.support=v;rr()};
 S.security=()=>gscreen(hdr('Security'),'',`<div style="height:18px"></div>${item('fingerprint','Biometrics','Enter the application and confirm financial transactions with Touch ID','sset','bio',sw(st.bio))}${item('eye','Show in contacts','Show in contacts of other user','sset','vis',sw(st.vis))}`);
@@ -1173,7 +1182,7 @@ A.sset=v=>{st[v]=!st[v];rr()};
 A.resetDemo=()=>{store.clear();st=seed();applyTheme();reset('intro',{i:0})};
 
 /* ================= boot ================= */
-(function(){const sv=store.get();stack=[{n:'splash',p:{}}];render('');setTimeout(()=>{if(sv&&sv.pin){st.pin=sv.pin;if(sv.user)st.user=sv.user;login()}else reset('intro',{i:0})},1300)})();
+(function(){applyTheme();const sv=store.get();stack=[{n:'splash',p:{}}];render('');setTimeout(()=>{if(sv&&sv.pin){st.pin=sv.pin;if(sv.user)st.user=sv.user;login()}else reset('intro',{i:0})},1300)})();
 
 /* ===== third pass: card -> compact pill transform, search with range calendar ===== */
 const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
